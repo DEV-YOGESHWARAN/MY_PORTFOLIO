@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en" data-role="devops">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yogeshwaran S — Animated 3D Portfolio | DevOps, AWS Cloud &amp; Networking</title>
+  <meta name="description" content="Interactive 3D animated resume portfolio of Yogeshwaran S — Junior DevOps Engineer, AWS Cloud Engineer, Cloud Computing &amp; Network Troubleshooting Specialist.">
+  <meta name="author" content="Yogeshwaran S">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-track">
+    <div class="scroll-progress-fill" id="scrollProgress"></div>
+  </div>
+
+  <!-- Interactive 3D Spatial Canvas Background -->
+  <canvas id="spatialCanvas" aria-hidden="true"></canvas>
+
+  <!-- Cursor Spotlight -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="nav-brand" data-sfx="hover">
+        <span class="brand-cube"><i class="fa-solid fa-cube"></i></span>
+        <span class="brand-name">yogeshwaran<span class="brand-accent" id="brandAccent">.devops</span></span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link active" data-sfx="hover">Overview</a></li>
+          <li><a href="#roles" class="nav-link" data-sfx="hover">Roles</a></li>
+          <li><a href="#skills" class="nav-link" data-sfx="hover">Skills</a></li>
+          <li><a href="#command-deck" class="nav-link" data-sfx="hover">Live Lab</a></li>
+          <li><a href="#projects" class="nav-link" data-sfx="hover">Projects</a></li>
+          <li><a href="#experience" class="nav-link" data-sfx="hover">Experience</a></li>
+          <li><a href="#contact" class="nav-link" data-sfx="hover">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Command Palette Trigger -->
+        <button class="cmd-k-btn" id="openCmdPaletteBtn" title="Quick Command Palette (Ctrl + K)" data-sfx="click">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Cmd</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+
+        <!-- Sound FX + Ambient Toggle -->
+        <button class="icon-btn sound-toggle active" id="soundToggleBtn" title="Toggle Interactive Sound FX" aria-label="Toggle Sound FX">
+          <i class="fa-solid fa-volume-high" id="soundIcon"></i>
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+        </button>
+
+        <!-- Ambient Drone Toggle -->
+        <button class="icon-btn ambient-toggle" id="ambientToggleBtn" title="Toggle Subtle Ambient Space Synth" aria-label="Toggle Ambient Synth">
+          <i class="fa-solid fa-wave-square"></i>
+        </button>
+
+        <!-- Resume Modal -->
+        <button class="btn btn-sm btn-primary" id="openResumeBtn" data-sfx="click">
+          <i class="fa-regular fa-file-lines"></i> <span>Resume</span>
+        </button>
+
+        <!-- Mobile Menu -->
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu" data-sfx="click">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         HERO SECTION WITH 3D TOPOLOGY & FLIPPABLE 3D HOLOGRAM RESUME CARD
+         ==================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <!-- Left: Intro & Role Switcher -->
+        <div class="hero-left reveal-up">
+          <div class="availability-pill">
+            <span class="pulse-dot"></span>
+            <span id="roleStatusText">Open to Junior DevOps, AWS Cloud &amp; Network Roles</span>
+          </div>
+
+          <h1 class="hero-title">
+            Yogeshwaran S
+            <span class="hero-subtitle-line">
+              <span class="mono-prefix">&gt;_</span>
+              <span id="typewriterText">Junior DevOps Engineer</span><span class="blink-cursor">|</span>
+            </span>
+          </h1>
+
+          <p class="hero-summary" id="heroSummary">
+            Computer Science and Engineering graduate (<strong>B.E., 7.85 CGPA</strong>) with a strong foundation in
+            <strong>IT infrastructure and Cloud computing</strong>, built through three internships in Linux administration,
+            IT support, and database management. Keen interest in building a career in <strong>Cloud Computing &amp; DevOps</strong>.
+          </p>
+
+          <!-- Interactive Role Perspective Selector -->
+          <div class="role-switcher-panel">
+            <div class="switcher-caption">
+              <i class="fa-solid fa-sliders"></i> Switch 3D Environment &amp; Role Focus:
+            </div>
+            <div class="role-tabs" id="roleTabs">
+              <button class="role-tab active" data-role="devops" data-sfx="switch">
+                <i class="fa-solid fa-infinity"></i> Junior DevOps
+              </button>
+              <button class="role-tab" data-role="aws" data-sfx="switch">
+                <i class="fa-brands fa-aws"></i> AWS Cloud
+              </button>
+              <button class="role-tab" data-role="cloud" data-sfx="switch">
+                <i class="fa-solid fa-cloud"></i> Cloud Computing
+              </button>
+              <button class="role-tab" data-role="network" data-sfx="switch">
+                <i class="fa-solid fa-network-wired"></i> Network Ops
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#command-deck" class="btn btn-primary btn-3d" data-sfx="click">
+              <i class="fa-solid fa-terminal"></i> Launch Interactive Lab
+            </a>
+            <button class="btn btn-glass btn-3d" id="heroResumeBtn" data-sfx="click">
+              <i class="fa-solid fa-id-card"></i> Interactive CV / Print PDF
+            </button>
+            <a href="#contact" class="btn btn-outline btn-3d" data-sfx="click">
+              <i class="fa-regular fa-paper-plane"></i> Contact
+            </a>
+          </div>
+
+          <!-- Quick Contact Chips -->
+          <div class="hero-meta-chips">
+            <a href="mailto:yogeshnarash@gmail.com" class="meta-chip" data-sfx="hover">
+              <i class="fa-solid fa-envelope"></i> yogeshnarash@gmail.com
+            </a>
+            <a href="tel:+919345600782" class="meta-chip" data-sfx="hover">
+              <i class="fa-solid fa-phone"></i> +91 93456 00782
+            </a>
+            <a href="https://github.com/DEV-YOGESHWARAN" target="_blank" rel="noopener noreferrer" class="meta-chip" data-sfx="hover">
+              <i class="fa-brands fa-github"></i> DEV-YOGESHWARAN
+            </a>
+            <a href="https://linkedin.com/in/yogeshwaran-s" target="_blank" rel="noopener noreferrer" class="meta-chip" data-sfx="hover">
+              <i class="fa-brands fa-linkedin"></i> yogeshwaran-s
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: 3D Interactive Spatial Card (Tilt + Flip) -->
+        <div class="hero-right reveal-up">
+          <div class="card-3d-scene" id="hero3dScene">
+            <div class="card-3d-flipper" id="heroCardFlipper">
+              <!-- Front Face -->
+              <div class="card-3d-face card-3d-front">
+                <div class="card-glare"></div>
+                <div class="holo-card-top">
+                  <div class="holo-badge">
+                    <i class="fa-solid fa-shield-halved"></i> VERIFIED PROFILE
+                  </div>
+                  <button class="flip-trigger-btn" id="flipToBackBtn" title="Flip 3D Card for Quick Spec Sheet" data-sfx="switch">
+                    <i class="fa-solid fa-rotate"></i> Flip 3D
+                  </button>
+                </div>
+
+                <!-- Embedded 3D Wireframe Cube Canvas inside Card -->
+                <div class="mini-3d-stage">
+                  <canvas id="cube3dCanvas" width="220" height="150"></canvas>
+                  <div class="stage-overlay-label" id="cubeLabel">INFRASTRUCTURE NODE</div>
+                </div>
+
+                <div class="holo-identity">
+                  <h3>Yogeshwaran S</h3>
+                  <p id="holoRoleLabel">Junior DevOps &amp; AWS Cloud Engineer</p>
+                  <span class="holo-loc"><i class="fa-solid fa-location-dot"></i> Chengalpattu, Tamil Nadu, India</span>
+                </div>
+
+                <div class="holo-stats-grid">
+                  <div class="holo-stat">
+                    <span class="stat-val">7.85</span>
+                    <span class="stat-lbl">B.E. CGPA</span>
+                  </div>
+                  <div class="holo-stat">
+                    <span class="stat-val">3</span>
+                    <span class="stat-lbl">Internships</span>
+                  </div>
+                  <div class="holo-stat">
+                    <span class="stat-val">3</span>
+                    <span class="stat-lbl">Udemy Certs</span>
+                  </div>
+                </div>
+
+                <div class="holo-footer">
+                  <span class="live-clock" id="liveSystemClock">SYS TIME: --:--:--</span>
+                  <span class="hint-text">Move cursor to tilt in 3D</span>
+                </div>
+              </div>
+
+              <!-- Back Face (Spec Sheet) -->
+              <div class="card-3d-face card-3d-back">
+                <div class="card-glare"></div>
+                <div class="holo-card-top">
+                  <div class="holo-badge"><i class="fa-solid fa-microchip"></i> CANDIDATE SPEC</div>
+                  <button class="flip-trigger-btn" id="flipToFrontBtn" title="Flip Back" data-sfx="switch">
+                    <i class="fa-solid fa-rotate-left"></i> Front
+                  </button>
+                </div>
+
+                <div class="spec-list">
+                  <div class="spec-row">
+                    <span>Degree</span>
+                    <strong>B.E. CSE (May 2026)</strong>
+                  </div>
+                  <div class="spec-row">
+                    <span>University</span>
+                    <strong>Anna University (7.85)</strong>
+                  </div>
+                  <div class="spec-row">
+                    <span>Core OS</span>
+                    <strong>Linux (RBAC, systemd)</strong>
+                  </div>
+                  <div class="spec-row">
+                    <span>Cloud</span>
+                    <strong>AWS EC2, EBS, S3, IAM</strong>
+                  </div>
+                  <div class="spec-row">
+                    <span>Scripting</span>
+                    <strong>Bash, Python &amp; Git</strong>
+                  </div>
+                  <div class="spec-row">
+                    <span>Networking</span>
+                    <strong>SSH, ping, ss, traceroute</strong>
+                  </div>
+                  <div class="spec-row">
+                    <span>Database</span>
+                    <strong>SQL (Joins &amp; Reports)</strong>
+                  </div>
+                </div>
+
+                <div class="holo-back-actions">
+                  <button class="btn btn-sm btn-primary btn-block" onclick="copyContactEmail()" data-sfx="click">
+                    <i class="fa-regular fa-copy"></i> Copy Email Address
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3D ROLE PILLARS SECTION
+         ==================================================================== -->
+    <section class="section" id="roles">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow"><i class="fa-solid fa-layer-group"></i> Target Positions</span>
+          <h2 class="section-title">Engineering Focus &amp; <span class="text-gradient">Available Roles</span></h2>
+          <p class="section-subtitle">Hover cards for 3D spatial depth or click any card to shift the portfolio's active theme and spotlight.</p>
+        </div>
+
+        <div class="roles-3d-grid">
+          <article class="tilt-card role-3d-card reveal-up" data-select-role="devops" data-sfx="hover">
+            <div class="card-glare"></div>
+            <div class="tilt-layer-icon"><i class="fa-solid fa-infinity"></i></div>
+            <h3 class="tilt-layer-title">Junior DevOps Engineer</h3>
+            <p class="tilt-layer-desc">Version control workflows with Git/GitHub, Bash automation scripts, service monitoring with <code>systemctl</code>, and structured Linux administration.</p>
+            <div class="tilt-layer-tags">
+              <span>Git &amp; PRs</span><span>Bash</span><span>systemctl</span>
+            </div>
+          </article>
+
+          <article class="tilt-card role-3d-card reveal-up" data-select-role="aws" data-sfx="hover">
+            <div class="card-glare"></div>
+            <div class="tilt-layer-icon"><i class="fa-brands fa-aws"></i></div>
+            <h3 class="tilt-layer-title">AWS Cloud Engineer</h3>
+            <p class="tilt-layer-desc">Certified AWS Cloud Practitioner experienced with EC2 instance deployment, EBS volume provisioning, snapshot recovery, S3 buckets, and IAM basics.</p>
+            <div class="tilt-layer-tags">
+              <span>EC2</span><span>EBS Snapshots</span><span>S3 &amp; IAM</span>
+            </div>
+          </article>
+
+          <article class="tilt-card role-3d-card reveal-up" data-select-role="cloud" data-sfx="hover">
+            <div class="card-glare"></div>
+            <div class="tilt-layer-icon"><i class="fa-solid fa-cloud"></i></div>
+            <h3 class="tilt-layer-title">Cloud Computing</h3>
+            <p class="tilt-layer-desc">Building reliable storage persistence (<code>ext4</code>, mounting), point-in-time backup and disaster recovery workflows, and multi-user access governance.</p>
+            <div class="tilt-layer-tags">
+              <span>Backup &amp; Restore</span><span>Storage</span><span>Security</span>
+            </div>
+          </article>
+
+          <article class="tilt-card role-3d-card reveal-up" data-select-role="network" data-sfx="hover">
+            <div class="card-glare"></div>
+            <div class="tilt-layer-icon"><i class="fa-solid fa-network-wired"></i></div>
+            <h3 class="tilt-layer-title">Network Troubleshooting</h3>
+            <p class="tilt-layer-desc">Diagnosing connectivity, routes, DNS resolution, and socket health using <code>ip</code>, <code>ping</code>, <code>netstat</code>, <code>ss</code>, <code>traceroute</code>, <code>nslookup</code>, and SSH.</p>
+            <div class="tilt-layer-tags">
+              <span>ping / ss</span><span>traceroute</span><span>SSH</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         INTERACTIVE 3D SKILL MATRIX
+         ==================================================================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow"><i class="fa-solid fa-cubes"></i> Technical Arsenal</span>
+          <h2 class="section-title">Skills &amp; <span class="text-gradient">Core Tooling</span></h2>
+          <p class="section-subtitle">Filter by domain to inspect every command, platform, and skill verified on my resume.</p>
+        </div>
+
+        <div class="filter-bar reveal-up" id="skillFilterBar">
+          <button class="filter-pill active" data-filter="all" data-sfx="click">All Skills</button>
+          <button class="filter-pill" data-filter="linux" data-sfx="click">Linux Admin</button>
+          <button class="filter-pill" data-filter="aws" data-sfx="click">AWS &amp; Cloud</button>
+          <button class="filter-pill" data-filter="scripting" data-sfx="click">Bash &amp; Git</button>
+          <button class="filter-pill" data-filter="network" data-sfx="click">Networking &amp; SQL</button>
+        </div>
+
+        <div class="skills-3d-grid" id="skillsGrid">
+          <div class="tilt-card skill-3d-card reveal-up" data-cat="linux" data-sfx="hover">
+            <div class="card-glare"></div>
+            <div class="skill-head">
+              <div class="skill-ico"><i class="fa-brands fa-linux"></i></div>
+              <div>
+                <h3>Linux Administration</h3>
+                <span>Multi-User &amp; System Health</span>
+              </div>
+            </div>
+            <p>User/group creation &amp; password policies, role-based access control, file compression, and daemon health checks.</p>
+            <div class="pill-wrap">
+              <span>useradd / usermod</span><span>groupadd / passwd</span><span>chmod / chown / chgrp</span>
+              <span>tar / gzip / zip</span><span>top / ps / df / free</span><span>systemctl</span>
+            </div>
+          </div>
+
+          <div class="tilt-card skill-3d-card reveal-up" data-cat="aws" data-sfx="hover">
+            <div class="card-glare"></div>
+            <div class="skill-head">
+              <div class="skill-ico"><i class="fa-brands fa-aws"></i></div>
+              <div>
+                <h3>AWS Cloud Services</h3>
+                <span>Udemy Certified Cloud Practitioner</span>
+              </div>
+            </div>
+            <p>Cloud compute instance launches, block storage attachment, snapshot restoration, object storage, and access policies.</p>
+            <div class="pill-wrap">
+              <span>Amazon EC2</span><span>EBS Volumes</span><span>EBS Snapshots</span>
+              <span>Amazon S3</span><span>AWS IAM</span><span>ext4 Mounting</span>
+            </div>
+          </div>
+
+          <div class="tilt-card skill-3d-card reveal-up" data-cat="scripting" data-sfx="hover">
+            <div class="card-glare"></div>
+            <div class="skill-head">
+              <div class="skill-ico"><i class="fa-solid fa-terminal"></i></div>
+              <div>
+                <h3>Shell Scripting &amp; Python</h3>
+                <span>Automation &amp; Scripting</span>
+              </div>
+            </div>
+            <p>Basic Bash scripting for simple automation (variables, conditions, loops) alongside basic Python programming and scripting.</p>
+            <div class="pill-wrap">
+              <span>Bash Scripting</span><span>Python Scripting</span><span>Variables &amp; Loops</span>
+              <span>Conditionals</span><span>Date-Stamped Backups</span>
+            </div>
+          </div>
+
+          <div class="tilt-card skill-3d-card reveal-up" data-cat="scripting" data-sfx="hover">
+            <div class="card-glare"></div>
+            <div class="skill-head">
+              <div class="skill-ico"><i class="fa-brands fa-git-alt"></i></div>
+              <div>
+                <h3>Git &amp; GitHub</h3>
+                <span>Collaborative Version Control</span>
+              </div>
+            </div>
+            <p>Managing repositories, branching workflows, staging &amp; committing changes, pull requests, merges, and README docs.</p>
+            <div class="pill-wrap">
+              <span>git clone / init</span><span>Branching &amp; Merging</span><span>Staging &amp; Commit</span>
+              <span>Push &amp; Pull</span><span>Pull Requests</span><span>README Docs</span>
+            </div>
+          </div>
+
+          <div class="tilt-card skill-3d-card reveal-up" data-cat="network" data-sfx="hover">
+            <div class="card-glare"></div>
+            <div class="skill-head">
+              <div class="skill-ico"><i class="fa-solid fa-network-wired"></i></div>
+              <div>
+                <h3>Networking &amp; SSH</h3>
+                <span>Diagnostics &amp; Remote Login</span>
+              </div>
+            </div>
+            <p>Checking connectivity, inspecting active sockets, tracing packet hops, resolving DNS records, and secure remote login.</p>
+            <div class="pill-wrap">
+              <span>ip &amp; ping</span><span>netstat &amp; ss</span><span>traceroute</span>
+              <span>nslookup</span><span>SSH Login</span>
+            </div>
+          </div>
+
+          <div class="tilt-card skill-3d-card reveal-up" data-cat="network" data-sfx="hover">
+            <div class="card-glare"></div>
+            <div class="skill-head">
+              <div class="skill-ico"><i class="fa-solid fa-database"></i></div>
+              <div>
+                <h3>SQL &amp; Database Ops</h3>
+                <span>Udemy SQL Database Certified</span>
+              </div>
+            </div>
+            <p>Maintaining relational database records and generating structured reports with multi-table joins and aggregate queries.</p>
+            <div class="pill-wrap">
+              <span>SQL Queries</span><span>Multi-table JOINs</span><span>Aggregate Functions</span>
+              <span>Database Records</span><span>Structured Reports</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         INTERACTIVE COMMAND DECK (CI/CD + NETWORK RADAR + LINUX SHELL)
+         ==================================================================== -->
+    <section class="section" id="command-deck">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow"><i class="fa-solid fa-rocket"></i> Interactive Proof of Work</span>
+          <h2 class="section-title">Live Engineering <span class="text-gradient">Command Deck</span></h2>
+          <p class="section-subtitle">Don't just read a resume—test my workflow interactively with real-time 3D telemetry and synthesized audio.</p>
+        </div>
+
+        <div class="deck-window reveal-up">
+          <div class="deck-topbar">
+            <div class="deck-dots">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <div class="deck-tabs" id="deckTabs">
+              <button class="deck-tab active" data-tab="pipeline" data-sfx="click">
+                <i class="fa-solid fa-diagram-project"></i> CI/CD Pipeline Runner
+              </button>
+              <button class="deck-tab" data-tab="network" data-sfx="click">
+                <i class="fa-solid fa-radar"></i> Network Packet Tracer
+              </button>
+              <button class="deck-tab" data-tab="terminal" data-sfx="click">
+                <i class="fa-solid fa-terminal"></i> Interactive Linux Shell
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB 1: CI/CD PIPELINE -->
+          <div class="deck-panel active" id="panel-pipeline">
+            <div class="pipeline-controls">
+              <div>
+                <h4>Automated Linux &amp; AWS Deployment Simulation</h4>
+                <p>Simulates Git commit verification, Bash automation lint, RBAC permission audit, and AWS EC2/EBS check.</p>
+              </div>
+              <div class="pipeline-btns">
+                <button class="btn btn-sm btn-primary" id="runPipelineBtn" data-sfx="click">
+                  <i class="fa-solid fa-play"></i> Run Pipeline
+                </button>
+                <button class="btn btn-sm btn-outline" id="resetPipelineBtn" data-sfx="click">
+                  <i class="fa-solid fa-rotate-left"></i> Reset
+                </button>
+              </div>
+            </div>
+
+            <div class="pipeline-stages">
+              <div class="p-stage" id="pStage1">
+                <div class="p-node"><i class="fa-brands fa-git-alt"></i></div>
+                <span>Git Commit</span>
+                <small>Idle</small>
+              </div>
+              <div class="p-line"><span id="pLine1"></span></div>
+              <div class="p-stage" id="pStage2">
+                <div class="p-node"><i class="fa-solid fa-code"></i></div>
+                <span>Bash Lint</span>
+                <small>Idle</small>
+              </div>
+              <div class="p-line"><span id="pLine2"></span></div>
+              <div class="p-stage" id="pStage3">
+                <div class="p-node"><i class="fa-solid fa-user-shield"></i></div>
+                <span>RBAC Audit</span>
+                <small>Idle</small>
+              </div>
+              <div class="p-line"><span id="pLine3"></span></div>
+              <div class="p-stage" id="pStage4">
+                <div class="p-node"><i class="fa-brands fa-aws"></i></div>
+                <span>AWS EC2/EBS</span>
+                <small>Idle</small>
+              </div>
+              <div class="p-line"><span id="pLine4"></span></div>
+              <div class="p-stage" id="pStage5">
+                <div class="p-node"><i class="fa-solid fa-check-double"></i></div>
+                <span>Deploy Ready</span>
+                <small>Idle</small>
+              </div>
+            </div>
+
+            <div class="deck-console" id="pipelineConsole">
+              <div class="c-line muted">[runner@yogesh-ci]$ Ready. Click "Run Pipeline" to start execution.</div>
+            </div>
+          </div>
+
+          <!-- TAB 2: NETWORK PACKET TRACER & SONAR -->
+          <div class="deck-panel" id="panel-network">
+            <div class="network-split">
+              <div class="network-controls-col">
+                <h4>Network Telemetry &amp; Diagnostics</h4>
+                <p>Select a host and trigger ICMP Ping, Traceroute, or Socket Check with live waveform visualization.</p>
+
+                <div class="target-buttons" id="netTargetBtns">
+                  <button class="target-btn active" data-host="192.168.1.1" data-label="Local Gateway" data-rtt="2.4" data-sfx="click">
+                    <i class="fa-solid fa-router"></i> 192.168.1.1 (Gateway)
+                  </button>
+                  <button class="target-btn" data-host="ec2-ap-south-1.aws" data-label="AWS EC2 Mumbai" data-rtt="15.2" data-sfx="click">
+                    <i class="fa-brands fa-aws"></i> ec2-ap-south-1 (AWS)
+                  </button>
+                  <button class="target-btn" data-host="1.1.1.1" data-label="Cloudflare DNS" data-rtt="8.7" data-sfx="click">
+                    <i class="fa-solid fa-globe"></i> 1.1.1.1 (DNS)
+                  </button>
+                </div>
+
+                <div class="net-cmd-actions">
+                  <button class="btn btn-sm btn-primary" id="pingBtn" data-sfx="click"><i class="fa-solid fa-satellite-dish"></i> ping -c 4</button>
+                  <button class="btn btn-sm btn-glass" id="traceBtn" data-sfx="click"><i class="fa-solid fa-route"></i> traceroute</button>
+                  <button class="btn btn-sm btn-outline" id="ssBtn" data-sfx="click"><i class="fa-solid fa-plug"></i> ss -tuln</button>
+                </div>
+
+                <!-- Live Latency Canvas -->
+                <div class="waveform-box">
+                  <canvas id="latencyCanvas" width="400" height="90"></canvas>
+                </div>
+              </div>
+
+              <div class="deck-console net-console" id="netConsole">
+                <div class="c-line muted">[ops@yogesh-net]$ Select a diagnostic command to inspect latency and sockets.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: INTERACTIVE SHELL -->
+          <div class="deck-panel" id="panel-terminal">
+            <div class="shell-toolbar">
+              <span>Quick Commands:</span>
+              <button class="quick-cmd" data-cmd="help" data-sfx="click">help</button>
+              <button class="quick-cmd" data-cmd="whoami" data-sfx="click">whoami</button>
+              <button class="quick-cmd" data-cmd="skills" data-sfx="click">skills</button>
+              <button class="quick-cmd" data-cmd="projects" data-sfx="click">projects</button>
+              <button class="quick-cmd" data-cmd="exp" data-sfx="click">exp</button>
+              <button class="quick-cmd" data-cmd="certs" data-sfx="click">certs</button>
+              <button class="quick-cmd" data-cmd="contact" data-sfx="click">contact</button>
+              <button class="quick-cmd" data-cmd="clear" data-sfx="click">clear</button>
+            </div>
+            <div class="shell-screen" id="shellScreen" onclick="document.getElementById('shellInput').focus()">
+              <div id="shellHistory">
+                <div class="c-line accent">Yogeshwaran OS v2.6 (x86_64) — Type 'help' or click a quick command above.</div>
+              </div>
+              <div class="shell-prompt-row">
+                <span class="prompt-user">visitor@yogesh:~$</span>
+                <input type="text" id="shellInput" autocomplete="off" spellcheck="false" placeholder="Type command (e.g. help, skills, role aws, clear)..." />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3D TILT PROJECTS SHOWCASE
+         ==================================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow"><i class="fa-solid fa-folder-tree"></i> Portfolio Labs</span>
+          <h2 class="section-title">Hands-On <span class="text-gradient">Projects</span></h2>
+          <p class="section-subtitle">Click any project to inspect technical execution details, commands, and workflows.</p>
+        </div>
+
+        <div class="projects-3d-grid">
+          <article class="tilt-card project-3d-card reveal-up" data-modal="modal-aws" data-sfx="hover">
+            <div class="card-glare"></div>
+            <div class="proj-top">
+              <span class="proj-badge aws"><i class="fa-brands fa-aws"></i> Cloud Storage</span>
+              <a href="https://github.com/DEV-YOGESHWARAN" target="_blank" rel="noopener noreferrer" class="proj-gh" title="GitHub" onclick="event.stopPropagation()" data-sfx="hover">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+            <h3>AWS EC2 with EBS Volume &amp; Snapshot</h3>
+            <p>Launched an EC2 instance, attached an extra EBS volume, formatted and mounted it, captured a point-in-time snapshot, and restored data cleanly onto a new volume.</p>
+            <div class="proj-tech">
+              <span>AWS EC2</span><span>EBS Volume</span><span>Snapshots</span><span>ext4</span>
+            </div>
+            <div class="proj-cta">Inspect Commands &amp; Flow <i class="fa-solid fa-arrow-right"></i></div>
+          </article>
+
+          <article class="tilt-card project-3d-card reveal-up" data-modal="modal-bash" data-sfx="hover">
+            <div class="card-glare"></div>
+            <div class="proj-top">
+              <span class="proj-badge bash"><i class="fa-solid fa-bolt"></i> Automation</span>
+              <a href="https://github.com/DEV-YOGESHWARAN" target="_blank" rel="noopener noreferrer" class="proj-gh" title="GitHub" onclick="event.stopPropagation()" data-sfx="hover">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+            <h3>Bash Shell Scripting — User &amp; Backup Automation</h3>
+            <p>Built interactive Bash scripts taking user input to provision users, validate user/file existence with if-else checks, and archive directories into date-stamped compressed backups.</p>
+            <div class="proj-tech">
+              <span>Bash</span><span>Variables &amp; Loops</span><span>tar / gzip</span><span>Automation</span>
+            </div>
+            <div class="proj-cta">Inspect Script Architecture <i class="fa-solid fa-arrow-right"></i></div>
+          </article>
+
+          <article class="tilt-card project-3d-card reveal-up" data-modal="modal-linux" data-sfx="hover">
+            <div class="card-glare"></div>
+            <div class="proj-top">
+              <span class="proj-badge linux"><i class="fa-brands fa-linux"></i> Linux Security</span>
+              <a href="https://github.com/DEV-YOGESHWARAN" target="_blank" rel="noopener noreferrer" class="proj-gh" title="GitHub" onclick="event.stopPropagation()" data-sfx="hover">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+            <h3>Linux User, Group &amp; Permission Management Lab</h3>
+            <p>Configured multi-user accounts and groups across a Linux system, enforcing role-based access control on shared project directories using <code>chmod</code> and <code>chown</code>.</p>
+            <div class="proj-tech">
+              <span>Linux</span><span>useradd / groupadd</span><span>chmod / chown</span><span>RBAC</span>
+            </div>
+            <div class="proj-cta">Inspect Permission Model <i class="fa-solid fa-arrow-right"></i></div>
+          </article>
+
+          <article class="tilt-card project-3d-card reveal-up" data-modal="modal-lifelink" data-sfx="hover">
+            <div class="card-glare"></div>
+            <div class="proj-top">
+              <span class="proj-badge git"><i class="fa-solid fa-heart-pulse"></i> Cloud &amp; Database</span>
+              <a href="https://github.com/DEV-YOGESHWARAN" target="_blank" rel="noopener noreferrer" class="proj-gh" title="GitHub" onclick="event.stopPropagation()" data-sfx="hover">
+                <i class="fa-brands fa-github"></i>
+              </a>
+            </div>
+            <h3>LifeLink — Cloud-Based Blood Bank Management System</h3>
+            <p>Designed a database-driven system to manage donor and patient records, deployed using basic AWS cloud concepts for reliable availability.</p>
+            <div class="proj-tech">
+              <span>AWS Cloud</span><span>SQL Database</span><span>Donor Records</span><span>Deployment</span>
+            </div>
+            <div class="proj-cta">Inspect Cloud Architecture <i class="fa-solid fa-arrow-right"></i></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         EXPERIENCE & EDUCATION 3D TIMELINE
+         ==================================================================== -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow"><i class="fa-solid fa-briefcase"></i> Experience &amp; Academics</span>
+          <h2 class="section-title">Career <span class="text-gradient">Trajectory</span></h2>
+          <p class="section-subtitle">Three completed internships combined with a Computer Science &amp; Engineering degree.</p>
+        </div>
+
+        <div class="trajectory-grid">
+          <!-- Internships Column -->
+          <div class="timeline-col reveal-up">
+            <h3 class="col-heading"><i class="fa-solid fa-laptop-code"></i> Internships</h3>
+            <div class="timeline-3d">
+              <div class="t-item tilt-card" data-sfx="hover">
+                <div class="card-glare"></div>
+                <span class="t-date">Aug – Oct 2026</span>
+                <h4>Linux Intern &mdash; QSpiders</h4>
+                <ul>
+                  <li>Created, modified, and deleted users/groups and set password policies via <code>useradd</code>, <code>usermod</code>, <code>groupadd</code>, and <code>passwd</code>.</li>
+                  <li>Managed multi-user permissions using <code>chmod</code>, <code>chown</code>, and <code>chgrp</code>.</li>
+                  <li>Archived/restored files (<code>tar</code>, <code>gzip</code>, <code>zip</code>) and monitored health (<code>top</code>, <code>ps</code>, <code>df</code>, <code>free</code>, <code>systemctl</code>).</li>
+                  <li>Troubleshot connectivity using <code>ip</code>, <code>ping</code>, <code>netstat</code>, <code>ss</code>, <code>traceroute</code>, and <code>nslookup</code>.</li>
+                </ul>
+              </div>
+
+              <div class="t-item tilt-card" data-sfx="hover">
+                <div class="card-glare"></div>
+                <span class="t-date">Jun – Jul 2025</span>
+                <h4>Technical Intern &mdash; VEI Technologies</h4>
+                <p class="t-loc">Mudichur, Tamil Nadu</p>
+                <ul>
+                  <li>Executed software testing and authored structured technical documentation.</li>
+                  <li>Supported engineering teams with application troubleshooting and issue-tracking tasks.</li>
+                </ul>
+              </div>
+
+              <div class="t-item tilt-card" data-sfx="hover">
+                <div class="card-glare"></div>
+                <span class="t-date">Jun – Jul 2024</span>
+                <h4>Database Management Intern &mdash; Padaippu Pvt Ltd</h4>
+                <p class="t-loc">Vadapalani, Tamil Nadu</p>
+                <ul>
+                  <li>Maintained school database records in SQL.</li>
+                  <li>Generated structured analytical reports using multi-table joins and aggregate queries.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education & Certifications Column -->
+          <div class="edu-col reveal-up">
+            <h3 class="col-heading"><i class="fa-solid fa-graduation-cap"></i> Education &amp; Credentials</h3>
+
+            <div class="tilt-card edu-3d-card" data-sfx="hover">
+              <div class="card-glare"></div>
+              <span class="t-date">Graduated May 2026</span>
+              <h4>B.E., Computer Science &amp; Engineering</h4>
+              <p>SRM Valliammai Engineering College, Kattankulathur</p>
+              <div class="cgpa-pill"><i class="fa-solid fa-award"></i> CGPA: 7.85 / 10.0 (Anna University)</div>
+            </div>
+
+            <div class="tilt-card edu-3d-card" data-sfx="hover">
+              <div class="card-glare"></div>
+              <span class="t-date">2022 &amp; 2020</span>
+              <h4>12th &amp; 10th Grade</h4>
+              <p>Kendriya Vidyalaya No.1, Kalpakkam</p>
+              <div class="school-scores">12th: <strong>63.6%</strong> &bull; 10th: <strong>70.4%</strong></div>
+            </div>
+
+            <div class="tilt-card edu-3d-card" data-sfx="hover">
+              <div class="card-glare"></div>
+              <span class="t-date">Certifications</span>
+              <h4>Verified Industry Courses</h4>
+              <ul class="cert-list">
+                <li><i class="fa-brands fa-aws"></i> <strong>AWS Cloud Practitioner</strong> &mdash; Udemy</li>
+                <li><i class="fa-solid fa-database"></i> <strong>SQL Database</strong> &mdash; Udemy</li>
+                <li><i class="fa-solid fa-wand-magic-sparkles"></i> <strong>Prompt Engineering</strong> &mdash; Udemy</li>
+              </ul>
+            </div>
+
+            <div class="tilt-card edu-3d-card" data-sfx="hover">
+              <div class="card-glare"></div>
+              <span class="t-date">Leadership</span>
+              <h4>Activities &amp; Teamwork</h4>
+              <ul class="cert-list">
+                <li><i class="fa-solid fa-users"></i> Coordinated academic project teams for on-time delivery.</li>
+                <li><i class="fa-solid fa-code"></i> Participated in technical workshops, coding sessions &amp; college events.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACT SECTION
+         ==================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow"><i class="fa-solid fa-paper-plane"></i> Connect Directly</span>
+          <h2 class="section-title">Start a <span class="text-gradient">Conversation</span></h2>
+          <p class="section-subtitle">Available immediately for Junior DevOps Engineer, AWS Cloud Engineer, Cloud Computing, and Network Troubleshooting roles.</p>
+        </div>
+
+        <div class="contact-3d-grid">
+          <div class="contact-cards-col reveal-up">
+            <a href="mailto:yogeshnarash@gmail.com" class="tilt-card c-card" data-sfx="hover">
+              <div class="card-glare"></div>
+              <div class="c-ico"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <span>Email</span>
+                <strong>yogeshnarash@gmail.com</strong>
+                <small>yogeshwaran.a2924@gmail.com</small>
+              </div>
+            </a>
+
+            <a href="tel:+919345600782" class="tilt-card c-card" data-sfx="hover">
+              <div class="card-glare"></div>
+              <div class="c-ico"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <span>Phone / Call</span>
+                <strong>+91 93456 00782</strong>
+                <small>Chengalpattu, Tamil Nadu, India</small>
+              </div>
+            </a>
+
+            <a href="https://linkedin.com/in/yogeshwaran-s" target="_blank" rel="noopener noreferrer" class="tilt-card c-card" data-sfx="hover">
+              <div class="card-glare"></div>
+              <div class="c-ico"><i class="fa-brands fa-linkedin-in"></i></div>
+              <div>
+                <span>LinkedIn</span>
+                <strong>linkedin.com/in/yogeshwaran-s</strong>
+                <small>Connect professionally</small>
+              </div>
+            </a>
+
+            <a href="https://github.com/DEV-YOGESHWARAN" target="_blank" rel="noopener noreferrer" class="tilt-card c-card" data-sfx="hover">
+              <div class="card-glare"></div>
+              <div class="c-ico"><i class="fa-brands fa-github"></i></div>
+              <div>
+                <span>GitHub</span>
+                <strong>github.com/DEV-YOGESHWARAN</strong>
+                <small>Repositories &amp; labs</small>
+              </div>
+            </a>
+          </div>
+
+          <div class="tilt-card contact-form-panel reveal-up">
+            <div class="card-glare"></div>
+            <h3><i class="fa-regular fa-envelope-open"></i> Send Message</h3>
+            <form id="contactForm">
+              <div class="f-group">
+                <label for="cName">Your Name</label>
+                <input type="text" id="cName" required placeholder="Hiring Manager / Recruiter Name">
+              </div>
+              <div class="f-group">
+                <label for="cEmail">Email Address</label>
+                <input type="email" id="cEmail" required placeholder="name@company.com">
+              </div>
+              <div class="f-group">
+                <label for="cRole">Target Role</label>
+                <select id="cRole">
+                  <option value="Junior DevOps Engineer">Junior DevOps Engineer</option>
+                  <option value="AWS Cloud Engineer">AWS Cloud Engineer</option>
+                  <option value="Cloud Computing Role">Cloud Computing Role</option>
+                  <option value="Network Troubleshooting Role">Network Troubleshooting Role</option>
+                  <option value="General Inquiry">General Inquiry</option>
+                </select>
+              </div>
+              <div class="f-group">
+                <label for="cMsg">Message</label>
+                <textarea id="cMsg" rows="4" required placeholder="Share interview details or role requirements..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block btn-3d" data-sfx="success">
+                <i class="fa-solid fa-paper-plane"></i> Dispatch Email
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">&gt;_ yogeshwaran.devops</div>
+      <div class="footer-copy">&copy; 2026 Yogeshwaran S &bull; Built with 3D Canvas, CSS Perspective &amp; Web Audio</div>
+      <a href="#hero" class="back-top-btn" data-sfx="click"><i class="fa-solid fa-arrow-up"></i> Top</a>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       MODALS: PROJECT ARCHITECTURE, RESUME PRINTABLE VIEW, CMD+K PALETTE
+       ==================================================================== -->
+
+  <!-- Project Modals -->
+  <div class="modal-backdrop" id="modal-aws">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3><i class="fa-brands fa-aws"></i> AWS EC2 with EBS Volume &amp; Snapshot</h3>
+        <button class="modal-x" data-close-modal data-sfx="click">&times;</button>
+      </div>
+      <div class="modal-content">
+        <p>End-to-end block storage lifecycle on Amazon EC2: provisioning, formatting, persistent mounting, snapshot backup, and volume recovery.</p>
+        <pre class="code-box"><code># 1. Inspect attached EBS block device
+lsblk
+# 2. Format volume with ext4 filesystem
+sudo mkfs -t ext4 /dev/xvdf
+# 3. Create mount point &amp; mount volume
+sudo mkdir -p /mnt/app-data
+sudo mount /dev/xvdf /mnt/app-data
+# 4. Snapshot created in AWS Console &amp; restored to a new volume</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-bash">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3><i class="fa-solid fa-terminal"></i> Bash Shell Scripting — User &amp; Backup Automation</h3>
+        <button class="modal-x" data-close-modal data-sfx="click">&times;</button>
+      </div>
+      <div class="modal-content">
+        <p>Automated repetitive Linux administration tasks using variables, conditionals, loops, and compressed date-stamped archives.</p>
+        <pre class="code-box"><code>#!/bin/bash
+read -p "Enter directory to backup: " SRC
+STAMP=$(date +%Y-%m-%d_%H%M%S)
+if [ -d "$SRC" ]; then
+  tar -czf "backup_${STAMP}.tar.gz" "$SRC"
+  echo "Backup complete: backup_${STAMP}.tar.gz"
+else
+  echo "Error: Directory not found."
+fi</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-linux">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3><i class="fa-brands fa-linux"></i> Linux User, Group &amp; Permission Management Lab</h3>
+        <button class="modal-x" data-close-modal data-sfx="click">&times;</button>
+      </div>
+      <div class="modal-content">
+        <p>Multi-user role-based directory permissions configured on Linux.</p>
+        <pre class="code-box"><code>sudo groupadd devteam
+sudo useradd -m -g devteam devuser1
+sudo passwd devuser1
+sudo mkdir -p /shared/project
+sudo chown root:devteam /shared/project
+sudo chmod 770 /shared/project</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-lifelink">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3><i class="fa-solid fa-heart-pulse"></i> LifeLink — Cloud-Based Blood Bank Management System</h3>
+        <button class="modal-x" data-close-modal data-sfx="click">&times;</button>
+      </div>
+      <div class="modal-content">
+        <p>Designed a database-driven blood bank management system to organize donor and patient records, deployed using foundational AWS cloud concepts.</p>
+        <pre class="code-box"><code>-- Relational Donor &amp; Blood Inventory Schema Example
+CREATE TABLE donors (
+  donor_id INT PRIMARY KEY AUTO_INCREMENT,
+  full_name VARCHAR(100) NOT NULL,
+  blood_group VARCHAR(5) NOT NULL,
+  last_donated DATE,
+  contact_phone VARCHAR(15)
+);
+
+-- AWS Cloud Deployment Stack:
+-- • Compute: Amazon EC2 Linux Instance
+-- • Storage &amp; Backup: EBS Snapshots &amp; S3
+-- • Access Control: IAM Roles &amp; Security Groups</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Resume Modal -->
+  <div class="modal-backdrop" id="resumeModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-head no-print">
+        <h3><i class="fa-regular fa-file-lines"></i> Official Resume — Yogeshwaran S</h3>
+        <div class="modal-head-actions">
+          <button class="btn btn-sm btn-primary" onclick="window.print()" data-sfx="success">
+            <i class="fa-solid fa-print"></i> Save / Print PDF
+          </button>
+          <button class="modal-x" data-close-modal data-sfx="click">&times;</button>
+        </div>
+      </div>
+      <div class="modal-content resume-sheet" id="printableResume">
+        <div class="rs-header">
+          <h2>YOGESHWARAN S</h2>
+          <p>Chengalpattu, Tamil Nadu, India | +91 93456 00782 | yogeshnarash@gmail.com</p>
+          <p>github.com/DEV-YOGESHWARAN | linkedin.com/in/yogeshwaran-s</p>
+        </div>
+        <div class="rs-section">
+          <h4>PROFESSIONAL SUMMARY</h4>
+          <p>Computer Science and Engineering graduate with a strong foundation in IT infrastructure and Cloud computing, built through three internships in Linux administration, IT support and database management. Quick learner with good problem-solving skills and a keen interest in building a career in cloud computing and DevOps with a willingness to learn and adapt to emerging technologies.</p>
+        </div>
+        <div class="rs-section">
+          <h4>EDUCATION</h4>
+          <p><strong>B.E., Computer Science &amp; Engineering</strong> — SRM Valliammai Engineering College, Kattankulathur (Graduated May 2026) | CGPA: 7.85/10.0 (Anna University)</p>
+          <p><strong>12th Grade</strong> — Kendriya Vidyalaya No.1, Kalpakkam | 63.6% (2022)</p>
+          <p><strong>10th Grade</strong> — Kendriya Vidyalaya No.1, Kalpakkam | 70.4% (2020)</p>
+        </div>
+        <div class="rs-section">
+          <h4>TECHNICAL SKILLS</h4>
+          <p><strong>Linux:</strong> User Management, Group Management, File Permissions, File Compression, System Commands, Networking Commands</p>
+          <p><strong>Git &amp; GitHub:</strong> Repository, Clone, Staging &amp; Commit, Push &amp; Pull, Branching, Merging, Pull Requests</p>
+          <p><strong>AWS:</strong> EC2, EBS (volumes and snapshots), S3 and IAM</p>
+          <p><strong>Shell Scripting &amp; Python:</strong> Basic Bash scripting for simple automation; basic Python programming and scripting</p>
+          <p><strong>SQL:</strong> Queries, joins and aggregate functions for database reporting</p>
+        </div>
+        <div class="rs-section">
+          <h4>INTERNSHIPS</h4>
+          <p><strong>Linux Intern — QSpiders</strong> (Aug – Oct 2026): User/group policies, chmod/chown/chgrp, tar/gzip/zip, top/ps/df/free/systemctl, ip/ping/netstat/ss/traceroute/nslookup.</p>
+          <p><strong>Technical Intern — VEI Technologies</strong> (Jun – Jul 2025): Software testing, technical documentation, application support &amp; issue tracking.</p>
+          <p><strong>Database Management Intern — Padaippu Pvt Ltd</strong> (Jun – Jul 2024): SQL records maintenance, joins &amp; aggregate reporting.</p>
+        </div>
+        <div class="rs-section">
+          <h4>PROJECTS</h4>
+          <p><strong>Linux User, Group &amp; Permission Management Lab</strong> &bull; <strong>LifeLink — Cloud-Based Blood Bank Management System</strong> &bull; <strong>Bash Shell Scripting — User &amp; Backup Automation</strong> &bull; <strong>AWS EC2 with EBS Volume &amp; Snapshot</strong></p>
+        </div>
+        <div class="rs-section">
+          <h4>CERTIFICATIONS</h4>
+          <p>AWS Cloud Practitioner — Udemy &bull; SQL Database — Udemy &bull; Prompt Engineering — Udemy</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ctrl+K Command Palette Modal -->
+  <div class="modal-backdrop" id="cmdPaletteModal">
+    <div class="cmd-palette-box">
+      <div class="cmd-input-wrap">
+        <i class="fa-solid fa-terminal"></i>
+        <input type="text" id="cmdPaletteInput" placeholder="Jump to section, switch role, or toggle audio..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner" id="toastBanner" role="status">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastText">Ready</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
