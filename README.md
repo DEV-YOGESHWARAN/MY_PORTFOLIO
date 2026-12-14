@@ -1,4 +1,4 @@
-# Yogeshwaran S — Portfoli
+# Yogeshwaran S — Portfolio
 
 A personal portfolio website developed to showcase my professional profile, technical skills, projects, education, and achievements. This project demonstrates my web development knowledge and hands-on experience in deploying websites using AWS EC2, Ubuntu Linux, and Nginx.
 
